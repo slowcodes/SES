@@ -15,7 +15,7 @@ if not SQLALCHEMY_DATABASE_URL:
     print("Warning: DB_URL environment variable is not set. engine creation may fail.")
 
 # Create engine and session factory
-engine = create_engine(SQLALCHEMY_DATABASE_URL, echo=False)
+engine = create_engine(SQLALCHEMY_DATABASE_URL, echo=True)
 print(f"Database URL: {SQLALCHEMY_DATABASE_URL}")
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

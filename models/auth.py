@@ -1,10 +1,9 @@
 from sqlalchemy import Column, ForeignKey, Integer, Boolean, String, DateTime, Enum as SqlEnum, func
-from sqlalchemy.orm import relationship
-
-from db import Base
+from sqlalchemy.orm import relationship, declarative_base
 from enum import Enum
-
 import datetime
+
+Base = declarative_base()
 
 
 class AccountStatus(str, Enum):

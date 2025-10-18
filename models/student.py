@@ -1,11 +1,11 @@
 from datetime import datetime
 
 from sqlalchemy import Integer, Column, String, ForeignKey, Date, DateTime, LargeBinary, Boolean
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import relationship, declarative_base
 from enum import Enum
 
-from db import Base
 from models.mixins import SoftDeleteMixin
+Base = declarative_base()
 
 
 class MaritalStatus(str, Enum):

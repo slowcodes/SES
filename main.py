@@ -7,9 +7,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import ORJSONResponse
 
-from bootstrap.db_data_init import load_pg_data
-from models import *
 from db import Base, engine
+from models import *
+from bootstrap.db_data_init import load_pg_data
+
 
 app = FastAPI(default_response_class=ORJSONResponse)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -50,6 +51,7 @@ app.add_middleware(
 
 @app.get("/hello/{name}")
 async def say_hello(name: str):
+
     return {"message": f"Hello {name}"}
 
 
@@ -61,6 +63,5 @@ if __name__ == '__main__':
     # Set up logging
     create_table()
     load_pg_data()
-    print('Tables created successfully.')
     # SQLModel.metadata.create_all(engine)
     uvicorn.run('main:app', host="0.0.0.0", port=8000, reload=True, workers=5)
