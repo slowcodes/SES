@@ -1,30 +1,30 @@
 import logging
-from sqlalchemy import create_engine, MetaData
+import os
+from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-import os
-from models import *  # Import all models to register them with SQLAlchemy
 
-# Configure SQLAlchemy logger
-# logging.basicConfig()
-# logging.getLogger('sqlalchemy.engine').setLevel(logging.INFO)
-
-SQLALCHEMY_DATABASE_URL = os.getenv("DB_URL")  # + "?options=-csearch_path=public"
-
-# MySQL and Postgress
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL, echo=False
-)
-
-print(f"Database URL: {SQLALCHEMY_DATABASE_URL}")
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
+# Declare the Base here so models can import it safely (avoid circular import)
 Base = declarative_base()
 
+# Database URL environment variable
+SQLALCHEMY_DATABASE_URL = os.getenv("DB_URL")  # e.g. "postgresql://user:pass@localhost/dbname"
+
+if not SQLALCHEMY_DATABASE_URL:
+    # Optional: log or raise depending on your preference
+    print("Warning: DB_URL environment variable is not set. engine creation may fail.")
+
+# Create engine and session factory
+engine = create_engine(SQLALCHEMY_DATABASE_URL, echo=False)
+print(f"Database URL: {SQLALCHEMY_DATABASE_URL}")
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+# application-scoped session (used in bootstrap scripts in the repo)
 session = SessionLocal()
 
 
-# Dependency
+# Dependency for FastAPI endpoints
 def get_db():
     db = SessionLocal()
     try:
